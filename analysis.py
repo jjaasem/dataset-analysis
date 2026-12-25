@@ -44,3 +44,19 @@ df = df.reset_index(drop=True)
 print("\nMissing values after cleaning:")
 print(df.isna().sum())
 print("\nRows and columns after cleaning:", df.shape)
+
+# ---------- 3. Select and filter ----------
+# loc uses names, and row 4 is included
+print("\nUsing loc:")
+print(df.loc[0:4, ["make", "horsepower", "price"]])
+
+# iloc uses positions, and row 5 is not included
+print("\nUsing iloc:")
+print(df.iloc[0:5, 2:5])
+
+# Cars that are cheap AND strong
+cheap = df["price"] < 10000
+strong = df["horsepower"] > 100
+cheap_and_strong = df[cheap & strong]
+print("\nCheap and strong cars:", len(cheap_and_strong))
+print(cheap_and_strong[["make", "horsepower", "price"]])
