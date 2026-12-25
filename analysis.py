@@ -12,3 +12,35 @@ print("\nColumn types:")
 print(df.dtypes)
 print("\nMissing values:")
 print(df.isna().sum())
+
+# ---------- 2. Clean the data ----------
+# price: I study the price, so I remove cars that have no price
+df = df.dropna(subset=["price"])
+
+# normalized-losses: many are missing, so I fill them to keep the cars
+# I use the median (middle value) because very big values do not change it much
+losses_median = df["normalized-losses"].median()
+df["normalized-losses"] = df["normalized-losses"].fillna(losses_median)
+
+# horsepower: only 2 are missing, so I fill them with the middle value
+hp_median = df["horsepower"].median()
+df["horsepower"] = df["horsepower"].fillna(hp_median)
+
+# peak-rpm: only 2 are missing, so I do the same
+rpm_median = df["peak-rpm"].median()
+df["peak-rpm"] = df["peak-rpm"].fillna(rpm_median)
+
+# num-of-doors: the 2 cars are sedans, and most sedans have four doors
+df["num-of-doors"] = df["num-of-doors"].fillna("four")
+
+# bore and stroke: these are piston sizes
+# These 4 cars have engines without pistons, so I use 0
+df["bore"] = df["bore"].fillna(0)
+df["stroke"] = df["stroke"].fillna(0)
+
+# Number the rows from 0 again, because some rows were removed
+df = df.reset_index(drop=True)
+
+print("\nMissing values after cleaning:")
+print(df.isna().sum())
+print("\nRows and columns after cleaning:", df.shape)
