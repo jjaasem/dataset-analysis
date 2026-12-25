@@ -97,3 +97,9 @@ print("Standard deviation from Pandas:", df["price"].std())
 df["price-label"] = np.where(prices > 20000, "expensive", "affordable")
 print("\nNumber of cars in each group:")
 print(df["price-label"].value_counts())
+
+# Normalize: how far is each price from the average?
+# 0 = average, positive = above average, negative = below average
+normalized = (prices - prices.mean()) / prices.std()
+print("\nFirst 5 normalized prices:", normalized[:5])
+print("Highest normalized price:", normalized.max())
