@@ -1,4 +1,5 @@
 # Analysis of the Automobile dataset (cars from 1985)
+import numpy as np
 import pandas as pd
 
 # ---------- 1. Load the data ----------
@@ -74,3 +75,25 @@ print(sorted_cars[["make", "horsepower", "price", "price-per-hp"]].head())
 brands = df.groupby("make")["price"].agg(["mean", "count"])
 print("\nPrice for each brand:")
 print(brands.sort_values("mean", ascending=False))
+
+# ---------- 5. NumPy ----------
+# Change the price column to a NumPy array
+prices = df["price"].to_numpy()
+
+print("\nAverage price:", prices.mean())
+print("Highest price:", prices.max())
+
+# argmax gives the position of the highest price
+position = prices.argmax()
+print("Position of the highest price:", position)
+print("Brand of this car:", df["make"].iloc[position])
+
+# Pandas divides by n - 1 and NumPy divides by n (n = number of cars)
+# So the Pandas number is a little bigger
+print("\nStandard deviation from NumPy:", prices.std())
+print("Standard deviation from Pandas:", df["price"].std())
+
+# If the price is more than 20000 write "expensive", if not write "affordable"
+df["price-label"] = np.where(prices > 20000, "expensive", "affordable")
+print("\nNumber of cars in each group:")
+print(df["price-label"].value_counts())
