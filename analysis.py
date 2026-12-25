@@ -60,3 +60,17 @@ strong = df["horsepower"] > 100
 cheap_and_strong = df[cheap & strong]
 print("\nCheap and strong cars:", len(cheap_and_strong))
 print(cheap_and_strong[["make", "horsepower", "price"]])
+
+# ---------- 4. New column, sort and group ----------
+# New column: the price of each 1 horsepower
+df["price-per-hp"] = df["price"] / df["horsepower"]
+
+# Sort from the highest price to the lowest
+sorted_cars = df.sort_values("price", ascending=False)
+print("\nTop 5 most expensive cars:")
+print(sorted_cars[["make", "horsepower", "price", "price-per-hp"]].head())
+
+# Average price and number of cars for each brand
+brands = df.groupby("make")["price"].agg(["mean", "count"])
+print("\nPrice for each brand:")
+print(brands.sort_values("mean", ascending=False))
